@@ -8,3 +8,5 @@ Just note that **I wrote non of the stuff I collected here**, I just collected t
 ## Cool stuff to read
 - [From Java to Kotlin Cheatsheet](https://github.com/MindorksOpenSource/from-java-to-kotlin)
 - [Kotlin vs Java (Key differences)](http://www.androidauthority.com/kotlin-vs-java-783187/)
+- [Nothing else matters in Kotlin](https://medium.com/@quiro91/nothing-else-matters-in-kotlin-994a9ef106fc)
+- [Exploring delegation in Kotlin](http://codemonkeyism.com/exploring-delegation-in-kotlin/)
