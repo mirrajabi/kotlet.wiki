@@ -492,3 +492,58 @@ fun main(args: Array<String>) {
 The by-clause in the supertype list for Derived indicates that b will be stored internally in objects of Derived and the compiler will generate all the methods of Base that forward to b.
 
 Note that overrides work as you might expect: The compiler will use your override implementations instead of those in the delegate object. If we were to add override fun print() { print("abc") } to Derived, the program would print "abc" instead of "10".
+
+## [Operations](https://kotlinlang.org/docs/reference/basic-types.html#operations)
+
+Kotlin supports the standard set of arithmetical operations over numbers, which are declared as members of appropriate classes (but the compiler optimizes the calls down to the corresponding instructions). See Operator overloading.
+
+As of bitwise operations, there're no special characters for them, but just named functions that can be called in infix form, for example:
+
+```kotlin
+val x = (1 shl 2) and 0x000FF000
+```
+
+Here is the complete list of bitwise operations (available for Int and Long only):
+
+- `shl(bits)` – signed shift left (Java's `<<`)
+- `shr(bits)` – signed shift right (Java's `>>`)
+- `ushr(bits)` – unsigned shift right (Java's `>>>`)
+- `and(bits)` – bitwise and
+- `or(bits)` – bitwise or
+- `xor(bits)` – bitwise xor
+- `inv()` – bitwise inversion
+
+## [Arrays](https://kotlinlang.org/docs/reference/basic-types.html#operations)
+
+Arrays in Kotlin are represented by the `Array` class, that has `get` and `set` functions (that turn into `[]` by operator overloading conventions), and `size` property, along with a few other useful member functions:
+
+```kotlin
+class Array<T> private constructor() {
+    val size: Int
+    operator fun get(index: Int): T
+    operator fun set(index: Int, value: T): Unit
+
+    operator fun iterator(): Iterator<T>
+    // ...
+}
+```
+
+To create an array, we can use a library function arrayOf() and pass the item values to it, so that arrayOf(1, 2, 3) creates an array [1, 2, 3]. Alternatively, the arrayOfNulls() library function can be used to create an array of a given size filled with null elements.
+
+Another option is to use a factory function that takes the array size and the function that can return the initial value of each array element given its index:
+
+```kotlin
+// Creates an Array<String> with values ["0", "1", "4", "9", "16"]
+val asc = Array(5, { i -> (i * i).toString() })
+```
+
+As we said above, the [] operation stands for calls to member functions get() and set().
+
+Note: unlike Java, arrays in Kotlin are invariant. This means that Kotlin does not let us assign an Array<String> to an Array<Any>, which prevents a possible runtime failure (but you can use Array<out Any>, see Type Projections).
+
+Kotlin also has specialized classes to represent arrays of primitive types without boxing overhead: ByteArray, ShortArray, IntArray and so on. These classes have no inheritance relation to the Array class, but they have the same set of methods and properties. Each of them also has a corresponding factory function:
+
+```kotlin
+val x: IntArray = intArrayOf(1, 2, 3)
+x[0] = x[1] + x[2]
+```
